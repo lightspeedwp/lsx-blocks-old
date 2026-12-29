@@ -69,19 +69,24 @@ function lsx_blocks_render_block_core_latest_posts( $attributes ) {
 				$shadow_class = '';
 			}
 
-			$bgcolor = $attributes['postsBackgroundColor'];
-			if ( isset( $bgcolor ) && $bgcolor ) {
-				$bgcolor_style = 'style=background-color:' . $bgcolor . ';';
-			} else {
-				$bgcolor_style = '';
+			$bgcolor       = $attributes['postsBackgroundColor'];
+			$bgcolor_style = '';
+			if ( ! empty( $bgcolor ) ) {
+				$sanitized_bg = sanitize_hex_color( $bgcolor );
+				if ( ! $sanitized_bg && 'transparent' === $bgcolor ) {
+					$sanitized_bg = 'transparent';
+				}
+				if ( $sanitized_bg ) {
+					$bgcolor_style = ' style="background-color:' . esc_attr( $sanitized_bg ) . ';"';
+				}
 			}
 
 			// Start the markup for the post.
 			$list_items_markup[] = sprintf(
-				'<article class="%1$s %2$s" %3$s>',
+				'<article class="%1$s %2$s"%3$s>',
 				esc_attr( $post_thumb_class ),
 				esc_attr( $shadow_class ),
-				esc_attr( $bgcolor_style )
+				$bgcolor_style
 			);
 
 			// Get the featured image.
@@ -151,7 +156,7 @@ function lsx_blocks_render_block_core_latest_posts( $attributes ) {
 				foreach ( $post_categories as $c ) {
 					$cat = get_category( $c );
 					/* Translators: %s: category name */
-					$cats[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '" title="' . sprintf( esc_html__( 'View all posts in %s', 'lsx' ), $cat->name ) . '">' . $cat->name . '</a>';
+					$cats[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '" title="' . esc_attr( sprintf( __( 'View all posts in %s', 'lsx' ), $cat->name ) ) . '">' . esc_html( $cat->name ) . '</a>';
 				}
 
 				if ( ! empty( $cats ) ) {
@@ -401,7 +406,10 @@ function lsx_blocks_get_image_src_landscape( $object, $field_name, $request ) {
 		'lsx-block-post-grid-landscape',
 		false
 	);
-	return $feat_img_array[0];
+	if ( is_array( $feat_img_array ) && isset( $feat_img_array[0] ) ) {
+		return $feat_img_array[0];
+	}
+	return '';
 }
 
 /**

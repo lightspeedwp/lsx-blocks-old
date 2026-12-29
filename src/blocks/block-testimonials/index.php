@@ -200,15 +200,18 @@ function render_dynamic_testimonial_block( $attributes ) {
 		$count        = 0;
 		$count_global = 0;
 
-		$columns = $attributes['columns'];
+		$columns = absint( $attributes['columns'] );
+		if ( $columns < 1 ) {
+			$columns = 1;
+		}
 
 		$column_size = intval( 12 / $columns );
 
-		$block_width = $attributes['align'];
+		$block_width = sanitize_key( $attributes['align'] );
 
 		$carousel    = $attributes['displayCarousel'];
-		$post_layout = $attributes['postLayout'];
-		$image_shape = $attributes['imageShape'];
+		$post_layout = sanitize_key( $attributes['postLayout'] );
+		$image_shape = sanitize_key( $attributes['imageShape'] );
 
 		$show_link      = $attributes['displayPostLink'];
 		$show_roles     = $attributes['displayTestimonialRole'];
@@ -219,9 +222,9 @@ function render_dynamic_testimonial_block( $attributes ) {
 		$output = '';
 
 		if ( $carousel && ( 'grid' === $post_layout ) ) {
-			$output .= "<div class='lsx-testimonial-block " . $block_width . ' ' . $post_layout . "-view' id='lsx-testimonials-slider' data-slick='{\"slidesToShow\": $columns, \"slidesToScroll\": $columns }'>";
+			$output .= "<div class='lsx-testimonial-block " . esc_attr( $block_width ) . ' ' . esc_attr( $post_layout ) . "-view' id='lsx-testimonials-slider' data-slick='{\"slidesToShow\": " . absint( $columns ) . ', "slidesToScroll\": ' . absint( $columns ) . " }'>";
 		} else {
-			$output .= "<div class='lsx-testimonial-block " . $post_layout . "-view'><div class='row'>";
+			$output .= "<div class='lsx-testimonial-block " . esc_attr( $post_layout ) . "-view'><div class='row'>";
 		}
 
 		while ( $testimonial->have_posts() ) {
@@ -244,16 +247,17 @@ function render_dynamic_testimonial_block( $attributes ) {
 			// Link to single.
 			if ( ( true === $show_link || 'true' === $show_link ) ) {
 
-				if ( get_post_meta( $post->ID, 'lsx_testimonial_url', true ) ) {
-					$link_open  = "<a href='" . get_post_meta( $post->ID, 'lsx_testimonial_url', true ) . "' target='_blank'>";
+				$testimonial_url = get_post_meta( $post->ID, 'lsx_testimonial_url', true );
+				if ( $testimonial_url ) {
+					$link_open  = "<a href='" . esc_url( $testimonial_url ) . "' target='_blank'>";
 					$link_close = '</a>';
 				}
 
-				$bottom_link = '<a href="' . get_permalink( $post->ID ) . '" class="lsx-testimonial-show-more">More about ' . strtok( $member_name, ' ' ) . ' <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>';
+				$bottom_link = '<a href="' . esc_url( get_permalink( $post->ID ) ) . '" class="lsx-testimonial-show-more">More about ' . esc_html( strtok( wp_strip_all_tags( $member_name ), ' ' ) ) . ' <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>';
 			}
 
 			if ( ( true === $show_link || 'true' === $show_link ) ) {
-				$member_name = '<h5 class="lsx-testimonials-title"><a href="' . get_permalink() . '">' . $member_name . '</a></h5>';
+				$member_name = '<h5 class="lsx-testimonials-title"><a href="' . esc_url( get_permalink() ) . '">' . $member_name . '</a></h5>';
 			} else {
 				$member_name = '<h5 class="lsx-testimonials-title">' . $member_name . '</h5>';
 			}
@@ -280,7 +284,7 @@ function render_dynamic_testimonial_block( $attributes ) {
 			if ( true === $show_job_title || 'true' === $show_job_title ) {
 				$job_title = get_post_meta( $post->ID, 'lsx_testimonial_byline', true );
 
-				$small = "<small class='lsx-testimonials-meta-wrap'><i class='fa fa-briefcase'></i> <span class='lsx-testimonials-meta'>" . esc_html__( 'Role & Company', 'lsx-testimonials' ) . ':</span> ' . $link_open . $job_title . $link_close . '</small>';
+				$small = "<small class='lsx-testimonials-meta-wrap'><i class='fa fa-briefcase'></i> <span class='lsx-testimonials-meta'>" . esc_html__( 'Role & Company', 'lsx-testimonials' ) . ':</span> ' . $link_open . esc_html( $job_title ) . $link_close . '</small>';
 
 				$member_job_title = ! empty( $job_title ) ? "<small class='lsx-testimonial-job-title'>$small</small>" : '';
 			}
@@ -306,7 +310,7 @@ function render_dynamic_testimonial_block( $attributes ) {
 			// Image.
 			if ( 'true' === $show_image || true === $show_image ) {
 				$testimonial_thumb = testimonial_get_thumbnail( $post, 'thumbnail', 'img-responsive' );
-				$image = '<figure class="lsx-testimonials-avatar ' . $image_shape . '">' . $testimonial_thumb . '</figure>';
+				$image             = '<figure class="lsx-testimonials-avatar ' . esc_attr( $image_shape ) . '">' . $testimonial_thumb . '</figure>';
 			} else {
 				$image = '';
 			}

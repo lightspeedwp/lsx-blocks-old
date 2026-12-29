@@ -1,5 +1,17 @@
 # Change log
 
+## [1.3.4] - 2026-12-29
+
+### Security
+- Sanitized and escaped Team and Testimonials block output (colours, URLs, meta fields, titles, terms, and attributes) to prevent stored XSS and unsafe URL output.
+- Escaped category names in Post Grid and Post Carousel block output.
+
+### Fixed
+- Built Post Grid and Post Carousel article attributes safely to avoid malformed markup and attribute injection.
+- Guarded Post Grid and Post Carousel featured image REST field callbacks against missing image data on PHP 8.0+.
+- Initialised the editor title-disable flag to avoid undefined variable notices.
+- Replaced deprecated `block_categories` filter with `block_categories_all`.
+
 ## [1.3.3](https://github.com/lightspeeddevelopment/lsx-blocks/releases/tag/1.3.3) - 2023-08-09
 
 ### Security

@@ -70,25 +70,25 @@ function lsx_blocks_render_block_core_latest_posts_carousel( $attributes ) {
 				esc_attr( $post_thumb_class )
 			);
 
+			$shadow_attr = '';
 			if ( isset( $attributes['displayPostShadowCarousel'] ) && $attributes['displayPostShadowCarousel'] ) {
-				$shadow_class = ' class=disable-shadow';
-			} else {
-				$shadow_class = '';
+				$shadow_attr = ' class="disable-shadow"';
 			}
 
-			$bgcolor = $attributes['postsBackgroundColorCarousel'];
-			if ( isset( $bgcolor ) && $bgcolor ) {
-				$bgcolor_style = 'style=background-color:' . $bgcolor . ';';
-			} else {
-				$bgcolor_style = '';
+			$bgcolor       = $attributes['postsBackgroundColorCarousel'];
+			$bgcolor_style = '';
+			if ( ! empty( $bgcolor ) ) {
+				$sanitized_bg = sanitize_hex_color( $bgcolor );
+				if ( ! $sanitized_bg && 'transparent' === $bgcolor ) {
+					$sanitized_bg = 'transparent';
+				}
+				if ( $sanitized_bg ) {
+					$bgcolor_style = ' style="background-color:' . esc_attr( $sanitized_bg ) . ';"';
+				}
 			}
 
 			// Start the markup for the post.
-			$list_items_markup .= sprintf(
-				'<article %1$s %2$s>',
-				esc_attr( $shadow_class ),
-				esc_attr( $bgcolor_style )
-			);
+			$list_items_markup .= '<article' . $shadow_attr . $bgcolor_style . '>';
 
 			// Get the featured image.
 			if ( isset( $attributes['displayPostImageCarousel'] ) && $attributes['displayPostImageCarousel'] ) {
@@ -160,7 +160,7 @@ function lsx_blocks_render_block_core_latest_posts_carousel( $attributes ) {
 				foreach ( $post_categories as $c ) {
 					$cat = get_category( $c );
 					/* Translators: %s: category name */
-					$cats[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '" title="' . sprintf( esc_html__( 'View all posts in %s', 'lsx' ), $cat->name ) . '">' . $cat->name . '</a>';
+					$cats[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '" title="' . esc_attr( sprintf( __( 'View all posts in %s', 'lsx' ), $cat->name ) ) . '">' . esc_html( $cat->name ) . '</a>';
 				}
 
 				if ( ! empty( $cats ) ) {
@@ -414,7 +414,10 @@ function lsx_blocks_get_image_src_landscape_carousel( $object, $field_name, $req
 		'lsx-block-post-grid-landscape',
 		false
 	);
-	return $feat_img_array[0];
+	if ( is_array( $feat_img_array ) && isset( $feat_img_array[0] ) ) {
+		return $feat_img_array[0];
+	}
+	return '';
 }
 
 /**

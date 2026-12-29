@@ -83,6 +83,7 @@ function lsx_blocks_editor_assets() {
 	);
 
 
+	$title_disabled = false;
 	if ( in_array( get_post_type(), array( 'post', 'page' ) ) ) {
 		if ( 'post' === get_post_type() ) {
 			$title_disabled = false;
@@ -106,7 +107,7 @@ add_action( 'enqueue_block_editor_assets', 'lsx_blocks_editor_assets' );
 
 
 // Add custom block category.
-add_filter( 'block_categories', function( $categories, $post ) {
+add_filter( 'block_categories_all', function( $categories, $post ) {
 	return array_merge(
 		$categories,
 		array(
@@ -122,7 +123,7 @@ if ( in_array( 'lsx-team/lsx-team.php', apply_filters( 'active_plugins', get_opt
 	/**
 	 * Add custom block category for Team block that will only show if the plugin is active.
 	 */
-	add_filter( 'block_categories', function( $categories, $post ) {
+	add_filter( 'block_categories_all', function( $categories, $post ) {
 		return array_merge(
 			$categories,
 			array(
@@ -139,7 +140,7 @@ if ( in_array( 'lsx-testimonials/lsx-testimonials.php', apply_filters( 'active_p
 	/**
 	 * Add custom block category for Team block that will only show if the plugin is active.
 	 */
-	add_filter( 'block_categories', function( $categories, $post ) {
+	add_filter( 'block_categories_all', function( $categories, $post ) {
 		return array_merge(
 			$categories,
 			array(

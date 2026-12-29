@@ -213,17 +213,22 @@ function render_dynamic_team_block( $attributes ) {
 		$count        = 0;
 		$count_global = 0;
 
-		$columns = $attributes['columns'];
+		$columns = absint( $attributes['columns'] );
+		if ( $columns < 1 ) {
+			$columns = 1;
+		}
 
 		$column_size = intval( 12 / $columns );
 
-		$block_width = $attributes['align'];
+		$block_width = sanitize_key( $attributes['align'] );
 
 		$carousel      = $attributes['displayCarousel'];
-		$post_layout   = $attributes['postLayout'];
-		$image_shape   = $attributes['imageShape'];
-		$itemBgColor   = $attributes['itemBackgroundColor'];
-		$itemFontColor = $attributes['itemFontColor'];
+		$post_layout   = sanitize_key( $attributes['postLayout'] );
+		$image_shape   = sanitize_key( $attributes['imageShape'] );
+		$itemBgColor   = sanitize_hex_color( $attributes['itemBackgroundColor'] );
+		$itemBgColor   = $itemBgColor ? $itemBgColor : '#ffffff';
+		$itemFontColor = sanitize_hex_color( $attributes['itemFontColor'] );
+		$itemFontColor = $itemFontColor ? $itemFontColor : '#4a4a4a';
 
 
 		$show_link      = $attributes['displayPostLink'];
@@ -236,9 +241,9 @@ function render_dynamic_team_block( $attributes ) {
 		$output = '';
 
 		if ( $carousel && ( 'grid' === $post_layout ) ) {
-			$output .= "<div class='lsx-team-block " . $block_width . "' id='lsx-team-slider' data-slick='{\"slidesToShow\": $columns, \"slidesToScroll\": $columns }'>";
+			$output .= "<div class='lsx-team-block " . esc_attr( $block_width ) . "' id='lsx-team-slider' data-slick='{\"slidesToShow\": " . absint( $columns ) . ', "slidesToScroll\": ' . absint( $columns ) . " }'>";
 		} else {
-			$output .= "<div class='lsx-team-block block-template-" . $post_layout . ' ' . $block_width . "'><div class='row'>";
+			$output .= "<div class='lsx-team-block block-template-" . esc_attr( $post_layout ) . ' ' . esc_attr( $block_width ) . "'><div class='row'>";
 		}
 
 		while ( $team->have_posts() ) {
@@ -261,20 +266,20 @@ function render_dynamic_team_block( $attributes ) {
 
 			// Link to single.
 			if ( ( true === $show_link || 'true' === $show_link ) ) {
-				$bottom_link = '<a href="' . get_permalink( $post->ID ) . '" class="lsx-team-show-more">More about ' . strtok( $member_name, ' ' ) . '<i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>';
+				$bottom_link = '<a href="' . esc_url( get_permalink( $post->ID ) ) . '" class="lsx-team-show-more">More about ' . esc_html( strtok( wp_strip_all_tags( $member_name ), ' ' ) ) . '<i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>';
 			}
 
 			if ( ( true === $show_link || 'true' === $show_link ) ) {
-				$member_name = '<h5 class="lsx-team-name"><a href="' . get_permalink() . '">' . $member_name . '</a></h5>';
+				$member_name = '<h5 class="lsx-team-name"><a href="' . esc_url( get_permalink() ) . '">' . esc_html( $member_name ) . '</a></h5>';
 			} else {
-				$member_name = '<h5 class="lsx-team-name">' . $member_name . '</h5>';
+				$member_name = '<h5 class="lsx-team-name">' . esc_html( $member_name ) . '</h5>';
 			}
 			// Member job title.
 			if ( true === $show_job_title || 'true' === $show_job_title ) {
-				$job_title        = get_post_meta( $post->ID, 'lsx_job_title', true );
+				$job_title     = get_post_meta( $post->ID, 'lsx_job_title', true );
 				$job_title_key = '';
 
-				$member_job_title = ! empty( $job_title ) ? $job_title_key . "<small class='lsx-team-job-title'>$job_title</small>" : '';
+				$member_job_title = ! empty( $job_title ) ? $job_title_key . "<small class='lsx-team-job-title'>" . esc_html( $job_title ) . '</small>' : '';
 			}
 
 			// Member roles.
@@ -287,7 +292,7 @@ function render_dynamic_team_block( $attributes ) {
 
 					foreach ( $terms as $term ) {
 						//print( '<pre>' . print_r( $term, true ) . '</pre>' );
-						$roles[] = '<a href="/team-role/' . $term->slug . '/">' . $term->name . '</a>';
+						$roles[] = '<a href="/team-role/' . esc_attr( $term->slug ) . '/">' . esc_html( $term->name ) . '</a>';
 					}
 
 					$roles = join( ', ', $roles );
@@ -311,7 +316,7 @@ function render_dynamic_team_block( $attributes ) {
 						$member_description = apply_filters( 'the_excerpt', get_the_excerpt() );
 					}
 				}
-				$member_description = ! empty( $member_description ) ? "<div class='lsx-team-description' style='color:" . $itemFontColor . "'>$member_description</div>" : '';
+				$member_description = ! empty( $member_description ) ? "<div class='lsx-team-description' style='color:" . esc_attr( $itemFontColor ) . "'>$member_description</div>" : '';
 			}
 
 			// Member avatar.
@@ -319,14 +324,14 @@ function render_dynamic_team_block( $attributes ) {
 				$member_avatar = get_the_post_thumbnail( $post->ID, 'thumbnail' );
 
 				if ( ( true === $show_link || 'true' === $show_link ) ) {
-					$member_avatar = "<figure class='lsx-team-avatar $image_shape'><a href='" . get_permalink() . "'>$member_avatar</a></figure>";
+					$member_avatar = "<figure class='lsx-team-avatar " . esc_attr( $image_shape ) . "'><a href='" . esc_url( get_permalink() ) . "'>" . $member_avatar . '</a></figure>';
 				} else {
-					$member_avatar = "<figure class='lsx-team-avatar'>$member_avatar</figure>";
+					$member_avatar = "<figure class='lsx-team-avatar'>" . $member_avatar . '</figure>';
 				}
 			}
 			if ( 'true' === $show_image || true === $show_image ) {
-				$team_thumb = team_get_thumbnail( $post, 'thumbnail', 'img-responsive' );
-				$member_avatar = '<figure class="lsx-team-avatar ' . $image_shape . '">' . $team_thumb . '</figure>';
+				$team_thumb    = team_get_thumbnail( $post, 'thumbnail', 'img-responsive' );
+				$member_avatar = '<figure class="lsx-team-avatar ' . esc_attr( $image_shape ) . '">' . $team_thumb . '</figure>';
 			} else {
 				$image = '';
 			}
@@ -341,7 +346,7 @@ function render_dynamic_team_block( $attributes ) {
 
 				foreach ( $links as $sm => $sm_link ) {
 					if ( ! empty( $sm_link ) ) {
-						$member_socials .= "<li><a href='$sm_link' target='_blank'><i class='fa fa-$sm' aria-hidden='true'></i></a></li>";
+						$member_socials .= "<li><a href='" . esc_url( $sm_link ) . "' target='_blank'><i class='fa fa-" . esc_attr( $sm ) . "' aria-hidden='true'></i></a></li>";
 					}
 				}
 
@@ -357,7 +362,7 @@ function render_dynamic_team_block( $attributes ) {
 
 			if ( 'list' === $post_layout ) {
 				$output .= "
-				<article class='lsx-team-slot' style='background-color:" . $itemBgColor . "'>
+				<article class='lsx-team-slot' style='background-color:" . esc_attr( $itemBgColor ) . "'>
 					<div class='entry-profile-wrapper'>
 						$member_avatar
 						$member_socials
@@ -375,7 +380,7 @@ function render_dynamic_team_block( $attributes ) {
 			";
 			} else {
 				$output .= "
-				<article class='lsx-team-slot' style='background-color:" . $itemBgColor . "'>
+				<article class='lsx-team-slot' style='background-color:" . esc_attr( $itemBgColor ) . "'>
 					$member_avatar
 					$member_name
 					$member_job_title
