@@ -39,7 +39,7 @@
 		"react-lazy-load": "^4.0.0",
 		"react-lazyload": "^3.0.0",
 		"react-slick": "^0.29.0",
-		"slick-carousel": "^1.8.1",
+		"slick-carousel": "^2.0.0",
 		"sshpk": "^1.16.1",
 		"styled-components": "^6.0.0"
 	},
