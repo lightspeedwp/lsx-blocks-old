@@ -10,7 +10,7 @@
 		"compile:css": "sass src/styles/deprecated.scss dist/deprecated.css"
 	},
 	"dependencies": {
-		"@wordpress/api-fetch": "^6.0.0",
+		"@wordpress/api-fetch": "^8.4.1",
 		"@wordpress/block-library": "^8.17.0",
 		"@wordpress/data": "^9.10.0",
 		"@wordpress/edit-post": "^7.17.0",
