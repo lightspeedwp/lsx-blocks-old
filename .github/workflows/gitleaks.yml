@@ -52,17 +52,27 @@ jobs:
             printf '[extend]\nuseDefault = true\n' > "$RUNNER_TEMP/base-gitleaks.toml"
             echo "GITLEAKS_CONFIG=$RUNNER_TEMP/base-gitleaks.toml" >> "$GITHUB_ENV"
           fi
+          # .gitleaksignore is auto-loaded from the scan source and can suppress
+          # findings via fingerprints; never trust a PR-controlled version.
+          rm -f .gitleaksignore
+          if git cat-file -e "${base}:.gitleaksignore" 2>/dev/null; then
+            git show "${base}:.gitleaksignore" > "$RUNNER_TEMP/base-gitleaksignore"
+            cp "$RUNNER_TEMP/base-gitleaksignore" .gitleaksignore
+          else
+            : > "$RUNNER_TEMP/base-gitleaksignore"
+          fi
+          echo "GITLEAKS_IGNORE_PATH=$RUNNER_TEMP/base-gitleaksignore" >> "$GITHUB_ENV"
 
       - name: Scan working tree
         env:
           GITLEAKS_CONFIG: ${{ env.GITLEAKS_CONFIG || '.gitleaks.toml' }}
         run: |
           set -euo pipefail
-          "${GITLEAKS_BIN}" dir . --config "$GITLEAKS_CONFIG" --redact --ignore-gitleaks-allow --no-banner
+          "${GITLEAKS_BIN}" dir . --config "$GITLEAKS_CONFIG" --gitleaks-ignore-path "${GITLEAKS_IGNORE_PATH:-/dev/null}" --redact --ignore-gitleaks-allow --no-banner
 
       - name: Scan commits after baseline
         env:
           GITLEAKS_CONFIG: ${{ env.GITLEAKS_CONFIG || '.gitleaks.toml' }}
         run: |
           set -euo pipefail
-          "${GITLEAKS_BIN}" git --log-opts="--diff-merges=separate 73324bc0b3e29d14940228ddd2733c31d991d025..HEAD" --config "$GITLEAKS_CONFIG" --redact --ignore-gitleaks-allow --no-banner
+          "${GITLEAKS_BIN}" git --log-opts="--diff-merges=separate 73324bc0b3e29d14940228ddd2733c31d991d025..HEAD" --config "$GITLEAKS_CONFIG" --gitleaks-ignore-path "${GITLEAKS_IGNORE_PATH:-/dev/null}" --redact --ignore-gitleaks-allow --no-banner
