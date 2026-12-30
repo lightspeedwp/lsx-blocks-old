@@ -8,6 +8,7 @@ on:
 # The org default token is read-only; actions/stale labels and comments on
 # inactive issues and pull requests. It never closes them.
 permissions:
+  actions: write
   issues: write
   pull-requests: write
 

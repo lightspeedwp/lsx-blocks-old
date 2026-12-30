@@ -2,7 +2,7 @@
 Contributors: feedmymedia, lightspeedwp, eleshar, krugazul, jacquesvdh, ignusvermaak, justinabes
 Donate link: https://lsdev.biz/lsx/donate/
 Tags: lsx, blocks, gutenberg, block editor, page builder, wordpress blocks
-Requires at least: 5.0
+Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.3
 Stable tag: 1.4.4
