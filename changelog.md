@@ -1,6 +1,6 @@
 # Change log
 
-## [1.3.4] - 2026-12-29
+## [1.4.3] - 2026-12-29
 
 ### Security
 - Sanitized and escaped Team and Testimonials block output (colours, URLs, meta fields, titles, terms, and attributes) to prevent stored XSS and unsafe URL output.
