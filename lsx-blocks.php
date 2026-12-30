@@ -13,6 +13,19 @@
  */
 
 define( 'LSX_BLOCKS_VER', '1.4.3' );
+
+if ( ! function_exists( 'lsx_blocks_sanitize_color' ) ) {
+	/**
+	 * Returns a CSS colour that is safe inside a style attribute, or an empty string.
+	 *
+	 * @param mixed $color Hex, named, rgb(), hsl() or var() colour.
+	 */
+	function lsx_blocks_sanitize_color( $color ) {
+		$color   = is_string( $color ) ? trim( $color ) : '';
+		$pattern = '/^(#[0-9a-f]{3,8}|[a-z]+|(rgb|hsl)a?\([0-9a-z.,%\/\s+-]+\)|var\(\s*--[a-z0-9_-]+\s*\))$/i';
+		return preg_match( $pattern, $color ) ? $color : '';
+	}
+}
 define( 'LSX_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LSX_BLOCKS_CORE', __FILE__ );
 define( 'LSX_BLOCKS_URL', plugin_dir_url( __FILE__ ) );

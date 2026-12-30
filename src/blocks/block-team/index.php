@@ -225,9 +225,9 @@ function render_dynamic_team_block( $attributes ) {
 		$carousel      = $attributes['displayCarousel'];
 		$post_layout   = sanitize_key( $attributes['postLayout'] );
 		$image_shape   = sanitize_key( $attributes['imageShape'] );
-		$itemBgColor   = sanitize_hex_color( $attributes['itemBackgroundColor'] );
+		$itemBgColor   = lsx_blocks_sanitize_color( $attributes['itemBackgroundColor'] );
 		$itemBgColor   = $itemBgColor ? $itemBgColor : '#ffffff';
-		$itemFontColor = sanitize_hex_color( $attributes['itemFontColor'] );
+		$itemFontColor = lsx_blocks_sanitize_color( $attributes['itemFontColor'] );
 		$itemFontColor = $itemFontColor ? $itemFontColor : '#4a4a4a';
 
 

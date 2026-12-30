@@ -72,10 +72,7 @@ function lsx_blocks_render_block_core_latest_posts( $attributes ) {
 			$bgcolor       = $attributes['postsBackgroundColor'];
 			$bgcolor_style = '';
 			if ( ! empty( $bgcolor ) ) {
-				$sanitized_bg = sanitize_hex_color( $bgcolor );
-				if ( ! $sanitized_bg && 'transparent' === $bgcolor ) {
-					$sanitized_bg = 'transparent';
-				}
+				$sanitized_bg = lsx_blocks_sanitize_color( $bgcolor );
 				if ( $sanitized_bg ) {
 					$bgcolor_style = ' style="background-color:' . esc_attr( $sanitized_bg ) . ';"';
 				}
