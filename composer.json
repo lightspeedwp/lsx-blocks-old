@@ -3,7 +3,7 @@
     "description": "Page building blocks for the new WordPress editor.",
     "type": "wordpress-plugin",
     "require": {
-        "php": ">=7.2",
+        "php": ">=8.3",
         "composer/installers": "^2.0.0"
     },
     "require-dev": {

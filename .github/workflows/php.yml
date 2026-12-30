@@ -1,0 +1,38 @@
+name: PHP CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: php-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: php-lint (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # composer.json supports PHP 8.3 and later.
+        php: ['8.3', '8.4', '8.5']
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Lint PHP files
+        run: |
+          find . -path ./vendor -prune -o -path ./node_modules -prune -o -path ./.codegraph -prune -o -name '*.php' -print0 | xargs -0 -r -n1 php -l

@@ -1,5 +1,16 @@
 # Change log
 
+## [[1.4.4]](https://github.com/lightspeedwp/lsx-blocks-old/releases/tag/1.4.4) - 2026-12-30
+
+### Changed
+- Raised minimum PHP version to 8.3.
+- Confirmed compatibility with WordPress 7.2.
+
+### Dev
+- Added gitleaks secret scanning, pre-commit hook, and PHP CI workflow.
+- Removed dead CI configuration files and cancel workflow; updated workflows.
+
+
 ## [1.4.3] - 2026-12-29
 
 ### Security

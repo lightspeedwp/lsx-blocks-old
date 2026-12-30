@@ -33,3 +33,6 @@ README.md export-ignore
 tests export-ignore
 renovate.json export-ignore
 sublime-project export-ignore
+.githooks export-ignore
+.gitleaks.toml export-ignore
+.github export-ignore

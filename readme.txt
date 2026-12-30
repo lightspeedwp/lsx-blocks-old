@@ -3,9 +3,9 @@ Contributors: feedmymedia, lightspeedwp, eleshar, krugazul, jacquesvdh, ignusver
 Donate link: https://lsdev.biz/lsx/donate/
 Tags: lsx, blocks, gutenberg, block editor, page builder, wordpress blocks
 Requires at least: 5.0
-Tested up to: 6.3
-Requires PHP: 8.0
-Stable tag: 1.4.3
+Tested up to: 7.2
+Requires PHP: 8.3
+Stable tag: 1.4.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -111,6 +111,12 @@ Avoid nesting too many groups or cover blocks if possible.
 5. Blog post grid block
 
 == Changelog ==
+
+### 1.4.4
+* Dev - Raised minimum PHP version to 8.3.
+* Dev - Confirmed compatibility with WordPress 7.2.
+* Dev - Added gitleaks secret scanning, pre-commit hook, and PHP CI workflow.
+* Dev - Removed dead CI configuration files and cancel workflow; updated workflows.
 
 = 1.4.3 =
 * Security: escaping and sanitising of block output.

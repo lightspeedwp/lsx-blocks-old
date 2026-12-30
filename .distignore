@@ -30,3 +30,9 @@ node_modules
 *.sql
 *.tar.gz
 *.zip
+.githooks
+/.githooks
+.gitleaks.toml
+/.gitleaks.toml
+.codegraph
+/.codegraph

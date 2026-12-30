@@ -5,14 +5,17 @@
  * Description: The LSX Blocks plugin gives you a collection of Gutenberg blocks that you can use and customize. All the blocks are built to work with our powerful LSX theme.
  * Author: LightSpeed
  * Author URI: https://www.lsdev.biz/
- * Version: 1.4.3
+ * Version: 1.4.4
+ * Requires at least: 6.0
+ * Requires PHP: 8.3
+ * Tested up to: 7.2
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  *
  * @package LSX BLOCKS
  */
 
-define( 'LSX_BLOCKS_VER', '1.4.3' );
+define( 'LSX_BLOCKS_VER', '1.4.4' );
 
 if ( ! function_exists( 'lsx_blocks_sanitize_color' ) ) {
 	/**
