@@ -222,7 +222,7 @@ function render_dynamic_testimonial_block( $attributes ) {
 		$output = '';
 
 		if ( $carousel && ( 'grid' === $post_layout ) ) {
-			$output .= "<div class='lsx-testimonial-block " . esc_attr( $block_width ) . ' ' . esc_attr( $post_layout ) . "-view' id='lsx-testimonials-slider' data-slick='{\"slidesToShow\": " . absint( $columns ) . ', "slidesToScroll\": ' . absint( $columns ) . " }'>";
+			$output .= "<div class='lsx-testimonial-block " . esc_attr( $block_width ) . ' ' . esc_attr( $post_layout ) . "-view' id='lsx-testimonials-slider' data-slick='{\"slidesToShow\": " . absint( $columns ) . ', "slidesToScroll": ' . absint( $columns ) . " }'>";
 		} else {
 			$output .= "<div class='lsx-testimonial-block " . esc_attr( $post_layout ) . "-view'><div class='row'>";
 		}

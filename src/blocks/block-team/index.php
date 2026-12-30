@@ -241,7 +241,7 @@ function render_dynamic_team_block( $attributes ) {
 		$output = '';
 
 		if ( $carousel && ( 'grid' === $post_layout ) ) {
-			$output .= "<div class='lsx-team-block " . esc_attr( $block_width ) . "' id='lsx-team-slider' data-slick='{\"slidesToShow\": " . absint( $columns ) . ', "slidesToScroll\": ' . absint( $columns ) . " }'>";
+			$output .= "<div class='lsx-team-block " . esc_attr( $block_width ) . "' id='lsx-team-slider' data-slick='{\"slidesToShow\": " . absint( $columns ) . ', "slidesToScroll": ' . absint( $columns ) . " }'>";
 		} else {
 			$output .= "<div class='lsx-team-block block-template-" . esc_attr( $post_layout ) . ' ' . esc_attr( $block_width ) . "'><div class='row'>";
 		}

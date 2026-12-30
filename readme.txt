@@ -5,7 +5,7 @@ Tags: lsx, blocks, gutenberg, block editor, page builder, wordpress blocks
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 8.0
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -111,6 +111,9 @@ Avoid nesting too many groups or cover blocks if possible.
 5. Blog post grid block
 
 == Changelog ==
+
+= 1.3.4 =
+* Security: escaping and sanitising of block output.
 
 Full changelog found on [Github](https://github.com/lightspeeddevelopment/lsx-blocks/blob/master/changelog.md)
 
