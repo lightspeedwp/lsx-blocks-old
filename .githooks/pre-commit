@@ -9,4 +9,4 @@ if ! command -v gitleaks >/dev/null 2>&1; then
 fi
 
 repo_root="$(git rev-parse --show-toplevel)"
-exec gitleaks git --staged --redact --config "${repo_root}/.gitleaks.toml"
+exec gitleaks git --staged --redact --ignore-gitleaks-allow --config "${repo_root}/.gitleaks.toml"

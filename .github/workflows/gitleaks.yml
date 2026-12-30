@@ -38,12 +38,31 @@ jobs:
           echo "${GITLEAKS_SHA256}  ${tmp}/${tarball}" | sha256sum --check --status
           tar -xzf "${tmp}/${tarball}" -C "${tmp}" gitleaks
 
-      - name: Scan working tree
+      - name: Use base-ref gitleaks config on pull requests
+        if: github.event_name == 'pull_request'
         run: |
           set -euo pipefail
-          "${GITLEAKS_BIN}" dir . --config .gitleaks.toml --redact --no-banner
+          base="${{ github.event.pull_request.base.sha }}"
+          if git cat-file -e "${base}:.gitleaks.toml" 2>/dev/null; then
+            git show "${base}:.gitleaks.toml" > "$RUNNER_TEMP/base-gitleaks.toml"
+            echo "GITLEAKS_CONFIG=$RUNNER_TEMP/base-gitleaks.toml" >> "$GITHUB_ENV"
+          else
+            # Base has no config: fail closed with default rules only rather than
+            # trusting a PR-supplied config that could contain an allowlist.
+            printf '[extend]\nuseDefault = true\n' > "$RUNNER_TEMP/base-gitleaks.toml"
+            echo "GITLEAKS_CONFIG=$RUNNER_TEMP/base-gitleaks.toml" >> "$GITHUB_ENV"
+          fi
+
+      - name: Scan working tree
+        env:
+          GITLEAKS_CONFIG: ${{ env.GITLEAKS_CONFIG || '.gitleaks.toml' }}
+        run: |
+          set -euo pipefail
+          "${GITLEAKS_BIN}" dir . --config "$GITLEAKS_CONFIG" --redact --ignore-gitleaks-allow --no-banner
 
       - name: Scan commits after baseline
+        env:
+          GITLEAKS_CONFIG: ${{ env.GITLEAKS_CONFIG || '.gitleaks.toml' }}
         run: |
           set -euo pipefail
-          "${GITLEAKS_BIN}" git --log-opts="--diff-merges=separate 73324bc0b3e29d14940228ddd2733c31d991d025..HEAD" --config .gitleaks.toml --redact --no-banner
+          "${GITLEAKS_BIN}" git --log-opts="--diff-merges=separate 73324bc0b3e29d14940228ddd2733c31d991d025..HEAD" --config "$GITLEAKS_CONFIG" --redact --ignore-gitleaks-allow --no-banner
