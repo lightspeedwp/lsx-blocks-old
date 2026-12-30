@@ -45,11 +45,11 @@ keywords = [
     "basic",
 ]
 # Matches a literal base64 value assigned to auth or Authorization, including
-# the Basic scheme and PHP/JavaScript string concatenation. The optional bare
-# value is restricted to explicit Basic headers or unquoted configuration
-# values ending at the line; JavaScript variable references such as
-# `const auth = basicAuth` are not literals and are ignored. PHP whitespace,
-# including newlines, is allowed around assignment and concatenation tokens.
-regex = '''(?m)(?i:(?:^|[^A-Za-z0-9_-])["']?(?:proxy-)?(?:authorization|auth)["']?\]?\s*(?::|=>|=)\s*)(?:["']?(?i:basic)\s+|["']?(?i:basic)\s*["']\s*[.+]\s*["']|(?:"[A-Za-z0-9+/]{6,}={0,2}"|'[A-Za-z0-9+/]{6,}={0,2}'))([A-Za-z0-9+/]*[A-Z][A-Za-z0-9+/]*[a-z0-9][A-Za-z0-9+/]*|[A-Za-z0-9+/]*[a-z0-9][A-Za-z0-9+/]*[A-Z][A-Za-z0-9+/]*|[A-Za-z0-9+/]*[a-z][A-Za-z0-9+/]*[0-9][A-Za-z0-9+/]*|[A-Za-z0-9+/]*[0-9][A-Za-z0-9+/]*[a-z][A-Za-z0-9+/]*|[A-Za-z0-9+/]+={1,2})(?:["']|[ \t\r]*$)'''
+# the Basic scheme, PHP/JavaScript string concatenation, quoted literals and
+# unquoted YAML/configuration values ending at the line (colon syntax only).
+# Bare JavaScript variable references such as `const auth = basicAuth` are not
+# literals and are ignored. PHP whitespace, including newlines, is allowed
+# around assignment and concatenation tokens.
+regex = '''(?m)(?i:(?:^|[^A-Za-z0-9_-])[\"']?(?:proxy-)?(?:authorization|auth)[\"']?\]?\s*)(?:(?::|=>|=)\s*[\"']?(?i:basic)\s+[\"']?|(?::|=>|=)\s*[\"']?(?i:basic)\s*[\"']\s*[.+]\s*[\"']|(?::|=>|=)\s*[\"']|:\s*)((?:[A-Za-z0-9+/]*[A-Z][A-Za-z0-9+/]*[a-z0-9][A-Za-z0-9+/]*|[A-Za-z0-9+/]*[a-z0-9][A-Za-z0-9+/]*[A-Z][A-Za-z0-9+/]*|[A-Za-z0-9+/]*[a-z][A-Za-z0-9+/]*[0-9][A-Za-z0-9+/]*|[A-Za-z0-9+/]*[0-9][A-Za-z0-9+/]*[a-z][A-Za-z0-9+/]*|[A-Za-z0-9+/]+={1,2}))(?:[\"']|[ \t\r]*$)'''
 secretGroup = 1
 entropy = 2.4
